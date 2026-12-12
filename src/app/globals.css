@@ -1,0 +1,550 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+ * السمات الثلاث — كل لون RGB triplet ليعمل مع الشفافية (bg-brand/10)
+ * ============================================================ */
+
+/* نهاري هادئ */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas: 250 250 250; /* #FAFAFA */
+  --card: 255 255 255; /* #FFFFFF */
+  --muted: 244 245 247;
+  --line: 230 232 236;
+  --ink: 27 31 38;
+  --ink-soft: 91 100 112;
+  --ink-faint: 138 146 158;
+  --brand: 79 70 229;
+  --brand-fg: 255 255 255;
+  --brand-soft: 238 240 253;
+  --danger: 220 38 38;
+  --danger-soft: 254 236 236;
+  --code-bg: 244 245 248;
+  --code-fg: 36 41 51;
+  --code-line: 228 231 236;
+  --shadow: 15 23 42;
+}
+
+/* ورقي مريح للعين */
+:root[data-theme='sepia'] {
+  color-scheme: light;
+  --canvas: 245 240 230; /* #F5F0E6 */
+  --card: 250 247 240; /* #FAF7F0 */
+  --muted: 238 232 218;
+  --line: 223 214 195;
+  --ink: 44 40 37; /* #2C2825 */
+  --ink-soft: 107 98 89;
+  --ink-faint: 150 140 128;
+  --brand: 154 91 46;
+  --brand-fg: 255 250 242;
+  --brand-soft: 240 228 210;
+  --danger: 178 50 40;
+  --danger-soft: 248 226 220;
+  --code-bg: 238 231 217;
+  --code-fg: 52 46 40;
+  --code-line: 221 211 192;
+  --shadow: 80 60 30;
+}
+
+/* ليلي عميق */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: 15 17 21; /* #0F1115 */
+  --card: 24 27 32; /* #181B20 */
+  --muted: 32 36 43;
+  --line: 42 47 56;
+  --ink: 228 230 235; /* #E4E6EB */
+  --ink-soft: 154 163 175;
+  --ink-faint: 107 115 128;
+  --brand: 139 147 255;
+  --brand-fg: 15 17 21;
+  --brand-soft: 31 35 62;
+  --danger: 248 113 113;
+  --danger-soft: 58 27 31;
+  --code-bg: 11 13 17;
+  --code-fg: 212 216 224;
+  --code-line: 38 43 52;
+  --shadow: 0 0 0;
+}
+
+/* ============================================================
+ * Base
+ * ============================================================ */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    overscroll-behavior-y: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand) / 0.75);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line)) transparent;
+  }
+}
+
+/* ============================================================
+ * Utilities
+ * ============================================================ */
+
+@layer utilities {
+  /* مساحات آمنة (iOS notch / home indicator) */
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .ps-safe { padding-inline-start: env(safe-area-inset-left, 0px); }
+  .pe-safe { padding-inline-end: env(safe-area-inset-right, 0px); }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* اتجاه تلقائي حسب أول حرف قوي (عربي/إنجليزي) */
+  .bidi-plain {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+
+  /* كتل يجب أن تبقى LTR: الأكواد والمصطلحات الإنجليزية الطويلة */
+  .ltr-block {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+  }
+}
+
+/* ============================================================
+ * Components — نظام التصميم المشترك للواجهة
+ * ============================================================ */
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-touch select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-[0.95rem] font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand text-brand-fg hover:bg-brand/90 active:bg-brand/80;
+  }
+  .btn-soft {
+    @apply bg-brand-soft text-brand hover:bg-brand/15;
+  }
+  .btn-outline {
+    @apply border border-line bg-card text-ink hover:bg-muted;
+  }
+  .btn-ghost {
+    @apply text-ink-soft hover:bg-muted hover:text-ink active:bg-line/60;
+  }
+  .btn-danger {
+    @apply bg-danger text-brand-fg hover:bg-danger/90;
+  }
+  .btn-danger-soft {
+    @apply bg-danger-soft text-danger hover:bg-danger/15;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 select-none items-center justify-center rounded-xl text-ink-soft transition-colors duration-150 hover:bg-muted hover:text-ink active:bg-line/60 disabled:pointer-events-none disabled:opacity-40;
+  }
+  .icon-btn-active {
+    @apply bg-brand-soft text-brand hover:bg-brand-soft hover:text-brand;
+  }
+
+  /* حقول الإدخال: 16px كحد أدنى لمنع تكبير iOS التلقائي */
+  .input {
+    @apply min-h-touch w-full rounded-xl border border-line bg-card px-3.5 py-2 text-base text-ink transition-colors placeholder:text-ink-faint focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+  .textarea {
+    @apply w-full resize-y rounded-xl border border-line bg-card px-3.5 py-3 text-base leading-relaxed text-ink transition-colors placeholder:text-ink-faint focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-line bg-card shadow-card;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-ink-soft;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-line bg-muted px-1.5 py-0.5 font-mono text-[0.7rem] text-ink-soft;
+    direction: ltr;
+  }
+
+  /* نافذة منبثقة: Bottom Sheet على الجوال، وبطاقة مركزية على الشاشات الأكبر */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  .modal-panel {
+    width: 100%;
+    max-width: 34rem;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    border: 1px solid rgb(var(--line));
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: rgb(var(--card));
+    color: rgb(var(--ink));
+    box-shadow: 0 -8px 40px -12px rgb(var(--shadow) / 0.35);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 1rem;
+    }
+    .modal-panel {
+      border-bottom: 1px solid rgb(var(--line));
+      border-radius: 1.25rem;
+      padding-bottom: 0;
+      box-shadow: 0 2px 4px rgb(var(--shadow) / 0.06), 0 24px 60px -16px rgb(var(--shadow) / 0.35);
+    }
+  }
+
+  /* زر الإضافة السريعة العائم: أسفل اليسار (الإبهام) على الجوال */
+  .fab {
+    position: fixed;
+    z-index: 40;
+    left: max(1rem, env(safe-area-inset-left, 0px));
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    height: 3.5rem;
+    width: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.1rem;
+    background: rgb(var(--brand));
+    color: rgb(var(--brand-fg));
+    box-shadow: 0 10px 28px -8px rgb(var(--brand) / 0.55), 0 2px 6px rgb(var(--shadow) / 0.2);
+    transition: transform 0.15s ease;
+  }
+  .fab:active {
+    transform: scale(0.94);
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-xl bg-[length:200%_100%];
+    background-image: linear-gradient(
+      90deg,
+      rgb(var(--muted)) 0%,
+      rgb(var(--line)) 50%,
+      rgb(var(--muted)) 100%
+    );
+  }
+
+  /* ----------------------------------------------------------
+   * كتلة الكود (يغلّف <pre> في المكوّن):
+   * <div class="code-block"><div class="code-block-bar">…</div><pre><code>…</code></pre></div>
+   * ---------------------------------------------------------- */
+  .code-block {
+    margin: 1.5em 0;
+    overflow: hidden;
+    border: 1px solid rgb(var(--code-line));
+    border-radius: 0.9rem;
+    background: rgb(var(--code-bg));
+    color: rgb(var(--code-fg));
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+  }
+  .code-block-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+    border-bottom: 1px solid rgb(var(--code-line));
+    font-family: var(--font-plex-arabic), system-ui, sans-serif;
+    font-size: 0.78rem;
+    color: rgb(var(--ink-soft));
+  }
+  .code-lang {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.75rem;
+    direction: ltr;
+  }
+  .code-copy-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 0.75rem;
+    border-radius: 0.6rem;
+    color: rgb(var(--ink-soft));
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .code-copy-btn:hover {
+    background: rgb(var(--muted));
+    color: rgb(var(--ink));
+  }
+  .code-block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+/* ============================================================
+ * طباعة المحتوى (.note-prose) — يُستخدم مع react-markdown
+ * ============================================================ */
+
+@layer components {
+  .note-prose {
+    font-size: var(--reader-size, 1.0625rem);
+    line-height: var(--reader-leading, 1.8);
+    color: rgb(var(--ink));
+    overflow-wrap: anywhere;
+  }
+  .note-prose > :first-child { margin-top: 0; }
+  .note-prose > :last-child { margin-bottom: 0; }
+
+  /* اتجاه كل فقرة يُحدَّد من أول حرف قوي (احتياطي بجانب dir="auto") */
+  .note-prose :where(h1, h2, h3, h4, h5, h6, p, li, blockquote, td, th) {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+
+  .note-prose h1 {
+    margin: 0 0 0.9em;
+    font-size: 1.85em;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .note-prose h2 {
+    margin: 2.1em 0 0.7em;
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid rgb(var(--line));
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .note-prose h3 {
+    margin: 1.7em 0 0.5em;
+    font-size: 1.15em;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .note-prose h4,
+  .note-prose h5,
+  .note-prose h6 {
+    margin: 1.4em 0 0.4em;
+    font-size: 1em;
+    font-weight: 600;
+    color: rgb(var(--ink-soft));
+  }
+
+  .note-prose p { margin: 0 0 1.1em; }
+  .note-prose strong { font-weight: 700; }
+  .note-prose em { font-style: normal; font-weight: 500; color: rgb(var(--brand)); }
+  .note-prose del { color: rgb(var(--ink-faint)); }
+
+  .note-prose a {
+    color: rgb(var(--brand));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .note-prose ul,
+  .note-prose ol {
+    margin: 0 0 1.1em;
+    padding-inline-start: 1.6em;
+  }
+  .note-prose ul { list-style: disc; }
+  .note-prose ol { list-style: decimal; }
+  .note-prose ul ul { list-style: circle; }
+  .note-prose li { margin: 0.3em 0; padding-inline-start: 0.15em; }
+  .note-prose li > ul,
+  .note-prose li > ol { margin: 0.3em 0 0.4em; }
+  .note-prose li::marker { color: rgb(var(--ink-faint)); }
+
+  /* قوائم المهام (remark-gfm) */
+  .note-prose ul.contains-task-list { padding-inline-start: 0; list-style: none; }
+  .note-prose li.task-list-item { list-style: none; }
+  /* مربع المهمة: العنصر المرئي صغير، لكن منطقة اللمس 44×44 دون تضخيم ارتفاع السطر */
+  .note-prose .task-hit {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-block: calc((1em * var(--reader-leading, 1.8) - 44px) / 2);
+    margin-inline: -13px calc(0.6em - 13px);
+    vertical-align: middle;
+    cursor: pointer;
+  }
+  .note-prose li.task-list-item input[type='checkbox'] {
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0;
+    accent-color: rgb(var(--brand));
+  }
+
+  .note-prose hr {
+    margin: 2em 0;
+    border: 0;
+    border-top: 1px solid rgb(var(--line));
+  }
+
+  .note-prose img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+  }
+
+  /* صناديق الملاحظات (Callouts): > 💡 **ملاحظة مهمة:** … */
+  .note-prose blockquote {
+    margin: 1.4em 0;
+    padding: 0.85em 1.1em;
+    border-inline-start: 4px solid rgb(var(--brand));
+    border-radius: 0.75rem;
+    background: rgb(var(--brand-soft));
+  }
+  .note-prose blockquote > :first-child { margin-top: 0; }
+  .note-prose blockquote > :last-child { margin-bottom: 0; }
+
+  /* الجداول: يغلّفها المكوّن بـ <div class="table-wrap"> للتمرير الأفقي */
+  .note-prose .table-wrap {
+    margin: 1.4em 0;
+    overflow-x: auto;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.85rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .note-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93em;
+    line-height: 1.7;
+  }
+  .note-prose th,
+  .note-prose td {
+    padding: 0.65em 0.9em;
+    border-bottom: 1px solid rgb(var(--line));
+    text-align: start;
+    vertical-align: top;
+  }
+  .note-prose th {
+    background: rgb(var(--muted));
+    font-weight: 600;
+  }
+  .note-prose tr:last-child td { border-bottom: 0; }
+
+  /* الكود المضمّن داخل الجملة: يبقى LTR ومعزولًا فلا تقفز علامات الترقيم */
+  .note-prose :not(pre) > code {
+    padding: 0.12em 0.45em;
+    border: 1px solid rgb(var(--line));
+    border-radius: 0.4rem;
+    background: rgb(var(--muted));
+    color: rgb(var(--ink));
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.86em;
+    direction: ltr;
+    unicode-bidi: isolate;
+    overflow-wrap: anywhere;
+  }
+
+  /* كتل الكود: LTR دائمًا ومحاذاة لليسار */
+  .note-prose pre {
+    margin: 1.5em 0;
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    border: 1px solid rgb(var(--code-line));
+    border-radius: 0.9rem;
+    background: rgb(var(--code-bg));
+    color: rgb(var(--code-fg));
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    tab-size: 2;
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-overflow-scrolling: touch;
+  }
+  .note-prose pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: normal;
+    white-space: pre;
+    overflow-wrap: normal;
+  }
+  .note-prose .code-block pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+/* ============================================================
+ * تحسينات الجوال والوصولية (خارج الطبقات لتفوز على أي utility)
+ * ============================================================ */
+
+/* 16px كحد أدنى في حقول الإدخال لمنع تكبير iOS عند التركيز */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* حقول dir="auto" الفارغة يعتبرها Chrome اتجاهًا LTR فيُحاذي النص البديل العربي لليسار؛
+   نُحاذيه لليمين (التطبيق RTL) حتى تبدأ الكتابة، وعندها يعود الاتجاه التلقائي. */
+input[dir='auto']:placeholder-shown,
+textarea[dir='auto']:placeholder-shown {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+}
